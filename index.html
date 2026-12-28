@@ -145,4 +145,23 @@ DATA.write['看圖造句'] = [
 ];
 if(typeof goHome==='function')goHome();
 </script>
-</html>
+<script>
+function cnClearMistakes(){
+ const wrong=Object.keys(record).filter(k=>record[k] && record[k].correct===false);
+ if(!wrong.length){alert('目前沒有錯題需要清除。');return;}
+ if(!confirm('只清除 '+wrong.length+' 條錯題記錄？已答對的題目和完成狀態會保留。'))return;
+ wrong.forEach(k=>delete record[k]);save();goHome();
+}
+function cnClearAll(){
+ if(!confirm('確定清除全部中文溫習記錄、錯題和已完成狀態？此操作不能復原。'))return;
+ if(!confirm('再次確認：真的要全部清除嗎？'))return;
+ record={};save();chCompleted={};localStorage.removeItem(CH_COMPLETE_KEY);goHome();
+}
+function cnAddControls(){
+ const section=document.getElementById('home');if(!section || document.getElementById('cnResetPanel'))return;
+ const panel=document.createElement('section');panel.id='cnResetPanel';panel.className='card';
+ panel.innerHTML='<h2>🔁 錯題管理</h2><div class="actions"><button onclick="showReview()">🔁 錯題重溫</button><button onclick="cnClearMistakes()">🧹 清除錯題</button><button onclick="showStats()">📊 溫習紀錄</button></div><div style="margin-top:18px;padding:18px;border:2px solid #ffd1d7;border-radius:16px;background:#fffafa"><h3>🔐 家長管理 · Reset</h3><p class="small">清除所有答題、錯題、掌握度及完成記錄。此操作無法復原。</p><button style="background:#b83c4e;color:white;border-color:#b83c4e" onclick="cnClearAll()">🗑 全部清除 · Clear All</button></div>';
+ section.appendChild(panel);
+}
+cnAddControls();
+</script></html>
